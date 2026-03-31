@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Divya Shopping - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Divya Shopping</h1>
+    <p>Your A-Z shopping is here!</p>
+  </header>
+  
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main class="grid-layout">
+    <section class="welcome">
+      <h2>Welcome to Divya Shopping</h2>
+      <p>Discover amazing deals and quality products at unbeatable prices.</p>
+    </section>
+
+    <section class="featured">
+      <h2>Featured Products</h2>
+      <div class="product-grid">
+        <div class="product-card">Product 1 <button>Add to Cart</button></div>
+        <div class="product-card">Product 2 <button>Add to Cart</button></div>
+        <div class="product-card">Product 3 <button>Add to Cart</button></div>
+        <div class="product-card">Product 4 <button>Add to Cart</button></div>
+      </div>
+    </section>
+
+
+<section class="cart">
+  <h2>Your Cart</h2>
+  <div class="cart-items"></div>
+  <div class="cart-total">
+    <strong id="total">0</strong>
+    <button class="checkout">Checkout</button>
+  </div>
+</section>
+
+<script>
+  function renderCart() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let cartItemsDiv = document.querySelector(".cart-items");
+    cartItemsDiv.innerHTML = "";
+    let total = 0;
+
+    cart.forEach((item, index) => {
+      total += item.price;
+      let div = document.createElement("div");
+      div.classList.add("cart-item");
+      div.innerHTML = `
+        <span>${item.name}</span>
+        <span>${item.price}</span>
+        <button class="remove-btn" data-index="${index}">Remove</button>
+      `;
+      cartItemsDiv.appendChild(div);
+    });
+
+    document.getElementById("total").textContent = total;
+
+    // Attach remove functionality
+    document.querySelectorAll(".remove-btn").forEach(btn => {
+      btn.addEventListener("click", function() {
+        let index = this.getAttribute("data-index");
+        cart.splice(index, 1);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        renderCart(); // re-render after removal
+      });
+    });
+  }
+
+  // Render cart on page load
+  renderCart();
+</script>
+  <footer>
+    <p>&copy; 2026 Divya Shopping. All rights reserved.</p>
+  </footer>
+</body>
+</html>
+

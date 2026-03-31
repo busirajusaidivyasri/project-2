@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Divya Shopping - Products</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Divya Shopping</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <section class="products">
+    <h2>Our Products</h2>
+    <div class="product">
+      <img src="https://img.kwcdn.com/product/open/2022-11-19/1668850905851-c7f1dae62c3343d2ba76abba762f6309-goods.jpeg" width="220" height="230"alt="Product 1">
+      <h3>Stylish Bag</h3>
+      <p>500.00</p>
+      <button>Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="https://assets.adidas.com/images/w_1880,f_auto,q_auto/fb82be03544740c2b7dfaef900c2cfa1_9366/H06122_42_detail.jpg" width="220" height="230 alt="Product 2">
+      <h3>Casual Shoes</h3>
+      <p>700.00</p>
+      <button>Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="https://i.pinimg.com/originals/ec/4d/36/ec4d364b4d90afd574f089801a1238a8.jpg" width="220" height="230 alt="Product 3">
+      <h3>Smart Watch</h3>
+      <p>1200.00</p>
+      <button>Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MUVX3?wid=1144&hei=1144&fmt=jpeg&qlt=90&.v=1713296133678" width="220" height="230 alt="Product 4">
+      <h3>Ear Buds</h3>
+      <p>1500.00</p>
+      <button>Add to Cart</button>
+    </div>
+  </section>
+
+  <script>
+  // Function to add product to localStorage cart
+  function addToCart(productName, price) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push({ name: productName, price: price });
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(productName + " added to cart!");
+  }
+
+  // Attach event listeners to buttons
+  document.querySelectorAll(".product").forEach(product => {
+    let name = product.querySelector("h3").textContent;
+    let price = parseFloat(product.querySelector("p").textContent);
+    product.querySelector("button").addEventListener("click", () => {
+      addToCart(name, price);
+    });
+  });
+</script>
+
+  <footer>
+    <p>&copy; 2026 Divya Shopping. All rights reserved.</p>
+  </footer>
+</body>
+</html>
